@@ -1,0 +1,23 @@
+# Kaggle data and anything built from it, one row per person
+data/
+kkbox-churn-prediction-challenge/
+*.zip
+*.7z
+*.csv
+*.db
+*.db-*
+*.sqlite*
+*.parquet
+outputs/scored_test_accounts.csv
+
+# Trial run and planning PDFs (only Revision 2 of the plan is shared)
+outputs/audit_summary_trial.txt
+*.pdf
+!docs/blueprint-revision-2.pdf
+
+# Python, editor and private settings
+.venv/
+__pycache__/
+.pytest_cache/
+.vscode/
+.env

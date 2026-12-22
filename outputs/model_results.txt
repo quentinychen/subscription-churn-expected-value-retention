@@ -1,0 +1,102 @@
+Session 3 model results
+
+[Choices made on February only]
+                                item                                                       value
+          learn / calibrate / choose                                    62,172 / 13,323 / 13,323
+                tree settings chosen learning_rate=0.03, max_leaf_nodes=15, min_samples_leaf=100
+probability fix, Logistic regression                                                     sigmoid
+      probability fix, Boosted trees                                                     sigmoid
+winner (lowest log loss on February)                                               Boosted trees
+
+[February check (the 'choose' part, so slightly flattering)]
+              model  PR-AUC  ROC-AUC  Brier  log loss  guessed %  actual %
+Logistic regression  0.4086   0.8474 0.0402    0.1529     5.5780    5.5318
+      Boosted trees  0.4341   0.8793 0.0396    0.1472     5.6183    5.5318
+
+[March test]
+              model  PR-AUC  ROC-AUC  Brier  log loss  guessed %  actual %
+Logistic regression  0.5028   0.8444 0.0489    0.1825     5.6509    7.2861
+      Boosted trees  0.5127   0.8718 0.0482    0.1771     5.5794    7.2861
+
+[March test before the probability fix]
+              model  PR-AUC  ROC-AUC  Brier  log loss  guessed %  actual %
+Logistic regression  0.5028   0.8444 0.0487    0.1823     5.6593    7.2861
+      Boosted trees  0.5127   0.8718 0.0485    0.1775     5.5283    7.2861
+
+[Same number of people flagged as the simple rule, March]
+             method  people flagged  precision %  recall %
+        Simple rule           11223      39.3745   67.9742
+Logistic regression           11223      39.6864   68.5125
+      Boosted trees           11223      39.6953   68.5279
+
+[PR-AUC gap on March: boosted trees minus logistic regression (95% range)]
+   gap    low   high
+0.0098 0.0044 0.0153
+
+[Does the chance mean what it says? Boosted trees, March]
+chance given  people  guessed %  actual %
+       0%-2%   55423        1.1       1.6
+       2%-5%   18329        2.9       4.2
+      5%-10%    4282        7.1       9.9
+     10%-20%    3434       14.5      18.7
+     20%-30%    2650       25.2      29.8
+     30%-40%    2199       34.7      47.7
+     40%-50%    1385       44.4      63.0
+     50%-60%     712       54.5      64.0
+     60%-70%     395       64.7      68.9
+     70%-80%     248       75.1      86.3
+     80%-90%     156       84.2      91.7
+    90%-100%      12       91.1     100.0
+
+[Adding clues in groups (boosted trees, March)]
+         clues  PR-AUC  ROC-AUC  Brier  log loss
+member details  0.1831   0.7586 0.0631    0.2393
+     + billing  0.5099   0.8669 0.0489    0.1795
+   + listening  0.5127   0.8718 0.0482    0.1771
+
+[The same, only people without auto-renew]
+         clues  PR-AUC  ROC-AUC  Brier  log loss
+member details  0.3533   0.4397 0.3017    0.9224
+     + billing  0.6506   0.7338 0.2106    0.6103
+   + listening  0.6390   0.7397 0.2061    0.5999
+
+[March people who were not in KKBox's February list, Boosted trees]
+ people  PR-AUC  ROC-AUC  Brier  log loss  guessed %  actual %
+   8046  0.7227   0.8381 0.1782    0.5101    27.5091   39.1623
+
+[Extra: chances corrected with 20,000 March answers, marked on the rest]
+            version  PR-AUC  ROC-AUC  Brier  log loss  guessed %  actual %
+February correction  0.5136   0.8736 0.0481    0.1765     5.5882    7.2864
+   March correction  0.4977   0.8732 0.0470    0.1766     7.3653    7.2864
+
+[People outside the main analysis, March]
+status_at_cutoff  people  guessed  actual
+ already_expired    1730    0.350   0.481
+      no_history     268    0.336   0.519
+      paid_ahead    8777    0.042   0.173
+
+[Clues that matter most to the trees (February)]
+                  clue  harm when shuffled
+     auto_renew_latest             0.08608
+       active_days_30d             0.00900
+      cancelled_latest             0.00886
+     prior_paid_cycles             0.00689
+    monthly_list_price             0.00455
+           tenure_days             0.00270
+        registered_via             0.00149
+        discount_depth             0.00094
+         total_secs_7d             0.00090
+days_since_last_listen             0.00062
+
+[Strongest logistic clues (odds ratio above 1 = more likely to leave)]
+                           clue  odds ratio
+              auto_renew_latest       0.430
+                active_days_30d       0.626
+               cancelled_latest       1.295
+              prior_paid_cycles       0.804
+             monthly_list_price       1.240
+                  total_secs_7d       0.824
+missingindicator_discount_depth       1.168
+                      plan_days       1.164
+                 discount_depth       1.132
+                completion_rate       1.086

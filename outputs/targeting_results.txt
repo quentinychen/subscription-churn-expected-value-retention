@@ -1,0 +1,100 @@
+Session 4: when is an offer worth sending?
+
+[Who is included (March, main analysis)]
+                         plan  people  really left %
+        Free or unknown price      57           75.4
+Paid monthly plan (used here)   86953            5.3
+       Shorter or longer plan    2215           81.7
+
+[Assumptions (not KKBox facts)]
+                         item value
+                       margin   0.7
+months a saved customer stays   6.0
+           outreach cost, NT$  15.0
+               base save rate   0.1
+
+[Chance of leaving needed to break even, % (over 100 = never worth it)]
+           offer  price  saves 5%  saves 10%  saves 15%  saves 25%
+  One month free  149.0      94.9       83.4       74.4       61.1
+  One month free   99.0      99.3       87.2       77.8       64.0
+Half a month off  149.0      87.7       69.0       56.9       42.2
+Half a month off   99.0      95.1       74.9       61.8       45.7
+   Reminder only  149.0      47.9       24.0       16.0        9.6
+   Reminder only   99.0      72.2       36.1       24.1       14.4
+
+[Send only when expected value is above zero]
+           offer save rate  people  % of group  really left %  expected NT$  actual NT$
+  One month free        5%       0         0.0            NaN           0.0         0.0
+  One month free       10%      29         0.0           79.3         111.1      -276.7
+  One month free       15%     165         0.2           85.5        2073.6      4038.8
+  One month free       25%     435         0.5           71.7       13451.4     11977.6
+Half a month off        5%       4         0.0           50.0           6.2      -173.4
+Half a month off       10%     257         0.3           80.2        2846.1      3828.1
+Half a month off       15%     568         0.7           67.1       11674.7      9221.1
+Half a month off       25%    1429         1.6           54.5       47685.3     39657.5
+   Reminder only        5%    1258         1.4           54.1        5964.4      4250.8
+   Reminder only       10%    4964         5.7           36.9       52760.8     48463.5
+   Reminder only       15%    6905         7.9           32.7      122877.4    122578.6
+   Reminder only       25%    8990        10.3           29.2      284157.8    300094.6
+
+[Save rate an offer needs to pay for itself, %, by how many of the riskiest people get it]
+riskiest  really left %  One month free  Half a month off  Reminder only
+      1%           60.0            26.5              13.6            3.8
+      2%           51.8            35.6              17.9            4.3
+      5%           39.2            57.1              27.9            5.7
+     10%           29.4            85.3              41.2            7.7
+     20%           18.7           147.4              70.8           12.4
+
+[Net value in NT$, one month free, saves 10% (marked on who really left)]
+share  people     Random  Simple rule  Highest churn risk  Highest expected value  overlap  value minus risk      low     high
+   1%     870  -115725.0    -100583.0            -43372.0                -41297.0     93.0            2075.0   -187.0   4743.0
+   2%    1739  -231317.0    -201051.0           -117178.0               -112162.0     89.0            5016.0   1498.0   9209.0
+   5%    4348  -578358.0    -502685.0           -406898.0               -368336.0     65.0           38562.0  30176.0  46242.0
+  10%    8695 -1156583.0   -1005255.0           -973364.0               -838823.0     41.0          134541.0 120054.0 146327.0
+  20%   17391 -2313300.0   -2174372.0          -2194315.0              -1816003.0     36.0          378312.0 360312.0 395101.0
+
+[Net value in NT$, half a month off, saves 10% (marked on who really left)]
+share  people     Random  Simple rule  Highest churn risk  Highest expected value  overlap  value minus risk      low     high
+   1%     870   -62942.0     -48520.0            -10933.0                -10312.0     98.0             620.0   -187.0   1673.0
+   2%    1739  -125812.0     -96984.0            -41623.0                -40538.0     94.0            1085.0  -1183.0   3330.0
+   5%    4348  -314566.0    -242487.0           -179326.0               -170596.0     86.0            8730.0   5166.0  12289.0
+  10%    8695  -629060.0    -484919.0           -467059.0               -428987.0     58.0           38073.0  29871.0  45287.0
+  20%   17391 -1258193.0   -1125863.0          -1122752.0               -980560.0     45.0          142192.0 132469.0 151248.0
+
+[Net value in NT$, reminder only, saves 10% (marked on who really left)]
+share  people    Random  Simple rule  Highest churn risk  Highest expected value  overlap  value minus risk     low   high
+   1%     870  -10160.0       3544.0             21507.0                 21315.0     84.0            -192.0 -1161.0 1076.0
+   2%    1739  -20307.0       7083.0             33932.0                 33400.0     89.0            -532.0 -1714.0  842.0
+   5%    4348  -50774.0      17711.0             48246.0                 47665.0     93.0            -580.0 -2159.0  699.0
+  10%    8695 -101537.0      35417.0             39245.0                 40238.0     97.0             993.0   301.0 2408.0
+  20%   17391 -203086.0     -77355.0            -51190.0                -49655.0     93.0            1535.0   416.0 3042.0
+
+[If the assumptions change: people worth sending to, saves 10%]
+           offer  months kept  outreach NT$  people  actual NT$
+  One month free            3           1.0       0         0.0
+  One month free            3           5.0       0         0.0
+  One month free            3          15.0       0         0.0
+  One month free            6           1.0     133      3482.0
+  One month free            6           5.0     104      2087.0
+  One month free            6          15.0      29      -277.0
+  One month free           12           1.0     527     13866.0
+  One month free           12           5.0     482     13192.0
+  One month free           12          15.0     391     10830.0
+Half a month off            3           1.0     127      1532.0
+Half a month off            3           5.0      56       268.0
+Half a month off            3          15.0       0         0.0
+Half a month off            6           1.0     514      6897.0
+Half a month off            6           5.0     430      5899.0
+Half a month off            6          15.0     257      3828.0
+Half a month off           12           1.0    1681     42383.0
+Half a month off           12           5.0    1477     37044.0
+Half a month off           12          15.0    1130     22911.0
+   Reminder only            3           1.0   17761     88097.0
+   Reminder only            3           5.0    6905     40860.0
+   Reminder only            3          15.0    1258      4251.0
+   Reminder only            6           1.0   36257    215126.0
+   Reminder only            6           5.0    9780    130443.0
+   Reminder only            6          15.0    4964     48464.0
+   Reminder only           12           1.0   58763    492704.0
+   Reminder only           12           5.0   14729    332180.0
+   Reminder only           12          15.0    8189    209425.0
