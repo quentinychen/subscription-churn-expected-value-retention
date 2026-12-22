@@ -1,6 +1,6 @@
 # Methodology
 
-A plain-language guide to the whole project is kept separately. This file records the technical choices.
+The [README](../README.md) gives the answer in plain language. This file records the technical choices.
 
 ## Cohorts and cutoffs
 
@@ -91,3 +91,24 @@ For a person with chance `p` of leaving, save rate `s`, offer cost `Cd` and outr
 These rows use the same save rate to isolate the effect of cost. A reminder would probably save fewer people than a free month. For the riskiest 1% of people to pay for themselves, a free month must save 26.5% of leavers, half a month 13.6% and a reminder 3.8%.
 
 **EV ranking against churn ranking:** for a reminder the two lists give nearly the same value. For a free month, EV ranking loses less at large budgets, mainly by choosing cheaper plans, but both lose money, so the useful decision is when to stop.
+
+**Break-even for the reminder group:** the 4,964 reminders cost NT$74,460 and bring in NT$122,923 at a 10% save rate, so they break even at a save rate of about 6.1% (74,460 / 122,923 x 10%). These people were chosen assuming 10%; at 5%, only 1,258 people would be worth a reminder.
+
+### Sizing an experiment
+
+Take people the model marks as worth a reminder and send it to a random half. If 36.9% leave without a message and the reminder keeps 1 in 10 of them, 33.2% leave with it. With a 5% two-sided test and 80% power, the number needed in each half is:
+
+`n = (1.96 + 0.84)^2 x (0.369 x 0.631 + 0.332 x 0.668) / (0.369 - 0.332)^2`, which is about 2,600 when the unrounded rates are used.
+
+A weaker reminder needs a much bigger test: about 10,600 people in each half to detect one that keeps 1 in 20.
+
+## Limits
+
+- The save rates, margin, months kept and outreach cost are assumptions. The data holds no offers.
+- There is one test month. A single month can't show how stable the model is over time.
+- The chances run low on March, so the "send only when EV is above zero" lists are smaller than they would be with well-matched chances.
+- It is not known why KKBox's March label file includes some paid-ahead people and not others.
+
+## Tests
+
+Each step has its own tests on made-up data, and `tests/test_whole_project.py` runs all the steps in order, from raw files to the final report and charts.
