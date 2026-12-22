@@ -1,0 +1,53 @@
+Session 2 group check
+
+[Churn by what we knew at the cutoff ("due" is the main analysis)]
+cohort status_at_cutoff  users  pct_of_group  churners  churn_pct
+   feb              due  88818          88.8      4915       5.53
+   feb       paid_ahead   9483           9.5       675       7.12
+   feb  already_expired   1490           1.5       764      51.28
+   feb       no_history    209           0.2        73      34.93
+   mar              due  89225          89.2      6501       7.29
+   mar       paid_ahead   8777           8.8      1521      17.33
+   mar  already_expired   1730           1.7       832      48.09
+   mar       no_history    268           0.3       139      51.87
+
+[What paid-ahead people did in the target month]
+cohort          next_month  users  churn_pct
+   feb           cancelled    258       66.3
+   feb no payment activity    860       53.8
+   feb     paid, no cancel   8365        0.5
+   mar           cancelled    237       88.2
+   mar no payment activity    561       90.9
+   mar     paid, no cancel   7979       10.1
+
+[Latest dates used (must not be after the cutoff)]
+cohort cutoff_date last_payment_used last_listen_used
+   feb  2017-01-31        2017-01-31       2017-01-31
+   mar  2017-02-28        2017-02-28       2017-02-28
+
+[Rows after the cutoff that were left out]
+cohort  later_payments  later_listening_days
+   feb          191636               1206660
+   mar           99007                     0
+
+[Main analysis, churn by auto-renew]
+cohort  auto_renew_latest  users  churn_pct
+   feb                  0  10409      29.35
+   feb                  1  78409       2.37
+   mar                  0  10865      38.40
+   mar                  1  78360       2.97
+
+[Main analysis, churn by days active in the last 30]
+cohort  auto_renew_latest active_days  users  churn_pct
+   feb                  0     a: none    116       87.9
+   feb                  0     b: 1-15   3316       42.4
+   feb                  0    c: 16-30   6977       22.2
+   feb                  1     a: none  20194        3.3
+   feb                  1     b: 1-15  26313        2.6
+   feb                  1    c: 16-30  31902        1.6
+   mar                  0     a: none    110       90.0
+   mar                  0     b: 1-15   3883       45.3
+   mar                  0    c: 16-30   6872       33.7
+   mar                  1     a: none  20153        3.8
+   mar                  1     b: 1-15  27337        2.9
+   mar                  1    c: 16-30  30870        2.5

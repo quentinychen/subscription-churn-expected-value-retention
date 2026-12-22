@@ -1,0 +1,81 @@
+KKBox data audit
+
+[Load details]
+                                   item                value
+                               run type                 full
+                 distinct sampled users               191038
+                          log rows read          392,106,543
+                   log file checksum ok                  yes
+                      log dates in file 20150101 to 20170228
+log rows with corrupt seconds (clipped)                1,175
+
+[Row counts]
+      table_name  row_count
+         cohorts     200000
+         members     169180
+raw_transactions    3222107
+       user_logs    4905552
+
+[Groups]
+cohort cutoff_date  users  distinct_users  missing_labels  churn_pct  in_feb_labels_pct
+   feb  2017-01-31 100000          100000               0       6.43              100.0
+   mar  2017-02-28 100000          100000               0       8.99               90.7
+
+[Transaction dates by file]
+source  row_count  first_txn   last_txn first_expiry last_expiry
+    v1    3001169 2015-01-01 2017-02-28   1970-01-01  2017-03-31
+    v2     220938 2015-01-02 2017-03-31   2017-02-27  2022-05-18
+
+[Log dates kept]
+ first_log   last_log  days
+2017-01-01 2017-02-28    59
+
+[Dates not stored as YYYY-MM-DD text (should be 0)]
+ bad_txn_dates  bad_expiry_dates  bad_log_dates
+             0                 0              0
+
+[Transactions before and after each cutoff]
+cohort  usable  after_cutoff_to_exclude
+   feb 1518419                   191636
+   mar 1571333                    99007
+
+[Billing oddities]
+ exact_duplicates  same_day_cancel_and_pay  free_despite_list_price  zero_list_price  zero_day_plans
+              539                    25145                    12909           125969          114386
+
+[Most common monthly plan prices (28 to 31 days, NT$)]
+ plan_list_price  row_count  pct
+             149    1784853 58.0
+              99     931416 30.3
+             129     185024  6.0
+             180     119241  3.9
+             150      31430  1.0
+             100      18048  0.6
+
+[Member details]
+cohort  no_member_row_pct  unusable_age_pct  missing_gender_pct
+   feb               11.7              55.6                55.4
+   mar               11.3              55.1                54.9
+
+[Users with and without listening in the 30 days up to the cutoff]
+cohort  listened  users  churn_pct
+   feb         0  22018       6.39
+   feb         1  77982       6.44
+   mar         0  21871       7.32
+   mar         1  78129       9.46
+
+[Repeated user-days in the log (should be 0)]
+ repeated_user_days
+                  0
+
+[Users with and without a payment before the cutoff]
+cohort  has_history  users  churn_pct
+   feb            0    209      34.93
+   feb            1  99791       6.37
+   mar            0    268      51.87
+   mar            1  99732       8.88
+
+[March group with and without pre-March rows in transactions_v2 (a big gap is a warning)]
+ has_late_rows  users  churn_pct
+             0  90510       8.01
+             1   9490      18.38
