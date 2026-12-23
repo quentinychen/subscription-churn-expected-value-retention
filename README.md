@@ -1,4 +1,4 @@
-# When is a retention offer worth sending?
+# When is a Retention Offer Worth Sending?
 
 Subscription companies often send a discount or a free month to people who might cancel. This project asks when that makes money and when it wastes it, using real, anonymous records from KKBox, a music streaming service based in Taiwan.
 
