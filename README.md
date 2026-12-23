@@ -6,7 +6,7 @@ Subscription companies often send a discount or a free month to people who might
 
 New to this topic? Read on from here. If you know the business side, skip to [the results](#the-results) or [how to run it](#run-it-yourself-windows-vs-code).
 
-## The idea in plain words
+## The Idea in Plain Words
 
 A subscription business earns money each time a customer renews. When a customer stops renewing, that is called **churn**. To prevent it, the company can send a **retention offer**, such as a free month.
 
@@ -44,7 +44,7 @@ So two things matter: **what the offer costs** and **how well you pick who gets 
 | Net value | Money gained from the people kept, minus the cost of the offers and messages |
 | Auto-renew | The membership is charged again automatically unless the customer turns it off |
 
-## How the project works
+## How the Project Works
 
 1. **Collect** each customer's payments, listening and basic details.
 2. **Freeze time** just before the month begins. The model may use only what was known that day, so it can't peek at the answer.
@@ -52,7 +52,7 @@ So two things matter: **what the offer costs** and **how well you pick who gets 
 4. **Test** on March 2017: give each customer a chance of leaving, then compare with who really left.
 5. **Do the money math** for each customer and offer, and send only when the expected gain is more than the cost.
 
-## Where the data comes from
+## Where the Data comes from
 
 I downloaded the data from Kaggle, a website that hosts data science competitions. KKBox provided it for the [WSDM - KKBox's Churn Prediction Challenge](https://www.kaggle.com/c/kkbox-churn-prediction-challenge), part of the WSDM Cup 2018, a contest run alongside an academic conference on web search and data mining.
 
@@ -72,7 +72,7 @@ The full files are too big to work with comfortably on a laptop, so I took a ran
 
 **The data is not in this repository.** To get it, sign in to Kaggle, open the [competition page](https://www.kaggle.com/c/kkbox-churn-prediction-challenge) and accept the rules.
 
-## The results
+## The Results
 
 This is what happens with KKBox's customers if each offer keeps 1 in 10 people who were about to leave, and is sent only to people it is expected to make money on:
 
@@ -100,7 +100,7 @@ A free month costs so much that it only makes sense for someone almost certain t
 
 Run an experiment before spending on a full campaign. Take people the model marks as worth a reminder, send it to a random half, and compare how many leave. About 2,600 people in each half is enough to detect a reminder that keeps 1 in 10 leavers. This would replace the assumed save rate with a measured one. The [method notes](docs/METHODOLOGY.md#sizing-an-experiment) show the sum.
 
-## How good are the predictions?
+## How good are the Predictions?
 
 The model learned from February 2017 and was tested once on March 2017. It uses only what was known before each month began.
 
@@ -115,7 +115,7 @@ The model learned from February 2017 and was tested once on March 2017. It uses 
 - About 11% of the March sample is outside the main analysis, because those people were not due to renew that month or had no payment on record. Their results are reported separately.
 - This is one test month from 2017, for one company. The model would need checking on newer data before real use.
 
-## What is in this repository
+## What is in this Repository
 
 | Folder | What it holds |
 | --- | --- |
