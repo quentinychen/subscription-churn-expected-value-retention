@@ -2,7 +2,9 @@
 
 Subscription companies often send a discount or a free month to people who might cancel. This project asks when that makes money and when it wastes it, using real, anonymous records from KKBox, a music streaming service based in Taiwan.
 
-**The short answer: don't send free months. Test a cheap reminder on the people most likely to leave.**
+**The short answer: if every offer works equally well, a free month isn't worth sending. Test a cheap reminder on the people most likely to leave.** That could flip if free months work much better than reminders ([see how](#what-would-change-the-answer)).
+
+**Built with:** Python (pandas, scikit-learn), SQL (SQLite) and pytest. The model is gradient-boosted trees, trained on one month and tested on the next. ROC-AUC is 0.87 and PR-AUC is 0.51, where random guessing would score 0.50 and 0.07.
 
 New to this topic? Read on from here. If you know the business side, skip to [the results](#the-results) or [how to run it](#run-it-yourself-windows-vs-code).
 
@@ -93,7 +95,8 @@ A free month costs so much that it only makes sense for someone almost certain t
 ## What would change the answer
 
 - **How well the reminder works.** Those 4,964 reminders pay for themselves only if they keep about 6 in 100 of the people who were leaving. At 5 in 100 they would lose money.
-- **How well a free month works.** Sent to the 1% of people most likely to leave, it needs to keep 26.5 in 100 leavers to pay for itself. A reminder needs 3.8.
+- **Whether a free month works much better than a reminder.** The table above gives both the same save rate. If a free month kept 25 in 100 leavers and a reminder only 5, the free month would win: NT$11,978 against NT$4,251.
+- **How well a free month works on its own.** Sent to the 1% of people most likely to leave, it needs to keep 26.5 in 100 leavers to pay for itself. A reminder needs 3.8.
 - **How long people stay.** If each person kept stays 12 more months instead of 6, a free month is worth sending to 391 people instead of 29.
 
 ## What to do next
@@ -104,10 +107,18 @@ Run an experiment before spending on a full campaign. Take people the model mark
 
 The model learned from February 2017 and was tested once on March 2017. It uses only what was known before each month began.
 
-- **It ranks people well.** With reminders for the riskiest 5%, the model's list is worth NT$48,246, against NT$17,711 for a simple rule (auto-renew is off, or the last action was a cancellation).
+- **It ranks people well.** I compared it with a simple rule: auto-renew is off, or the last action was a cancellation. With reminders for 5% of people, the model's list is worth NT$48,246 against NT$17,711. The rule does better with a bigger list, reaching NT$35,417 at 10% of people, but that's still below the model's NT$48,246 at 5%.
 - **It is no better than the rule at a yes-or-no answer.** When both flag the same number of people, 39.7% of the model's picks left, against 39.4% of the rule's.
 - **Its chances run low.** It guessed that 5.6% would leave, and 7.3% did, because fewer people left in February than in March.
 - **Payment history does nearly all the work.** Listening habits add very little.
+
+Three churn rates appear on this page, and they cover different groups:
+
+| Rate | What it is | Who it covers |
+| --- | --- | --- |
+| 5.3% | Really left in March | The 86,953 people on paid monthly plans, used for the money results |
+| 7.3% | Really left in March | All 89,225 people due to renew, used to test the model |
+| 5.6% | The model's guess for March | The same 89,225 people |
 
 ## Limits
 
@@ -122,8 +133,14 @@ The model learned from February 2017 and was tested once on March 2017. It uses 
 | `src/` | The Python scripts, run in the order below |
 | `sql/` | The data checks and the features |
 | `tests/` | Tests on made-up data |
-| `docs/` | The [method notes](docs/METHODOLOGY.md) and the [project plan](docs/blueprint-revision-2.pdf) |
+| `docs/` | The [method notes](docs/METHODOLOGY.md) |
 | `outputs/` | Result summaries (group totals only) and charts |
+
+## How I built this
+
+I wanted to learn how to apply Python and SQL to a realistic problem, and to test how well I could analyze data the way I might have to on the job.
+
+I'm still learning, so I built this with Claude's help. It helped write and fix the code and the documentation, and taught me the parts I didn't know yet.
 
 ## Run it yourself (Windows, VS Code)
 

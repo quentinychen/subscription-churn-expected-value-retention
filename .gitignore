@@ -10,10 +10,9 @@ kkbox-churn-prediction-challenge/
 *.parquet
 outputs/scored_test_accounts.csv
 
-# Trial run and planning PDFs (only Revision 2 of the plan is shared)
+# Trial run and planning PDFs
 outputs/audit_summary_trial.txt
 *.pdf
-!docs/blueprint-revision-2.pdf
 
 # Python, editor and private settings
 .venv/
